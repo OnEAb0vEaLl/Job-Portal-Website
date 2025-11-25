@@ -1,0 +1,98 @@
+﻿@model findmejob.Models.EditJobSeekerProfileViewModel
+
+@{
+    ViewData["Title"] = "Edit Profile";
+}
+
+<div class="container mt-4">
+    <h2>Edit Profile</h2>
+
+    <div asp-validation-summary="All" class="alert alert-danger"></div>
+
+    <form method="post" enctype="multipart/form-data">
+        <!-- Resume Section -->
+        <div class="form-group mb-3">
+            <label asp-for="ResumeUpload" class="form-label"></label>
+            <input type="file" asp-for="ResumeUpload" class="form-control"
+                   accept=".pdf,.doc,.docx" />
+            <span asp-validation-for="ResumeUpload" class="text-danger"></span>
+            @if (Model.HasResume)
+            {
+                <div class="mt-2">
+                    <a asp-action="DownloadResume" class="btn btn-sm btn-outline-primary">
+                        View Current Resume
+                    </a>
+                </div>
+            }
+        </div>
+
+        <!-- Full Name -->
+        <div class="form-group mb-3">
+            <label asp-for="FullName" class="form-label"></label>
+            <input asp-for="FullName" class="form-control"
+                   autocomplete="name" required />
+            <span asp-validation-for="FullName" class="text-danger"></span>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group mb-3">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" class="form-control"
+                   type="email" autocomplete="email" required />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <!-- Qualifications -->
+        <div class="form-group mb-3">
+            <label asp-for="Qualifications" class="form-label"></label>
+            <textarea asp-for="Qualifications" class="form-control"
+                      rows="3" autocomplete="off"></textarea>
+            <span asp-validation-for="Qualifications" class="text-danger"></span>
+        </div>
+
+        <!-- Experience -->
+        <div class="form-group mb-3">
+            <label asp-for="Experience" class="form-label"></label>
+            <textarea asp-for="Experience" class="form-control"
+                      rows="3" autocomplete="off"></textarea>
+            <span asp-validation-for="Experience" class="text-danger"></span>
+        </div>
+
+        <!-- Profile Photo Section -->
+        <div class="form-group mb-3">
+            <label asp-for="ProfilePhotoUpload" class="form-label"></label>
+            @if (Model.HasProfilePhoto)
+            {
+                <img src="@Url.Action("ProfilePhoto", "Profile")"
+                     class="img-thumbnail mb-2 d-block"
+                     style="max-width: 200px;"
+                     alt="Current profile photo">
+            }
+            <input type="file" asp-for="ProfilePhotoUpload" class="form-control"
+                   accept=".png,.jpg,.jpeg" />
+            <span asp-validation-for="ProfilePhotoUpload" class="text-danger"></span>
+        </div>
+        @if (Model.HasResume)
+        {
+            <div class="mt-2">
+                <a asp-action="DownloadResume" class="btn btn-sm btn-outline-primary">
+                    View Current Resume
+                </a>
+            </div>
+        }
+
+        @if (Model.HasProfilePhoto)
+        {
+            <img src="@Url.Action("ProfilePhoto", "Profile")"
+                 class="img-thumbnail mb-2 d-block"
+                 style="max-width: 200px;"
+                 alt="Current profile photo">
+        }
+
+
+        <div class="form-group">
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+            <a asp-action="JobSeeker" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>

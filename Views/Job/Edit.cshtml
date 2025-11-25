@@ -1,0 +1,100 @@
+﻿@using System.Security.Claims
+@model findmejob.Models.Job
+
+@{
+    ViewData["Title"] = "Edit Job";
+}
+
+<h2>Edit Job</h2>
+
+<form id="jobForm" asp-action="Edit" method="post">
+    <input type="hidden" id="Id" name="Id" value="@Model.Id" />
+    @* We don't need EmployerId to be submitted because it's set on the server side *@
+
+    <div class="form-group">
+        <label asp-for="Title" class="control-label"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Category" class="control-label"></label>
+        <input asp-for="Category" class="form-control" />
+        <span asp-validation-for="Category" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Location" class="control-label"></label>
+        <input asp-for="Location" class="form-control" />
+        <span asp-validation-for="Location" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Salary" class="control-label"></label>
+        <input asp-for="Salary" class="form-control" type="number" />
+        <span asp-validation-for="Salary" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="ExperienceRequired" class="control-label"></label>
+        <input asp-for="ExperienceRequired" class="form-control" type="number" />
+        <span asp-validation-for="ExperienceRequired" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Description" class="control-label"></label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-warning">Update</button>
+</form>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script type="text/javascript">
+           $(document).ready(function () {
+        $("#jobForm").submit(function (event) {
+            event.preventDefault();
+
+            // Ensure that the form contains the correct 'Id'
+            var jobId = $("#Id").val();
+            if (!jobId) {
+                alert("Job ID is missing.");
+                return;
+            }
+
+            $.ajax({
+                type: "POST",
+                url: "/Job/Edit/" + jobId, // Use the jobId from the hidden field
+                data: $(this).serialize(), // Serialize form data, which will include 'Id' but exclude 'EmployerId'
+                success: function (response) {
+                    if (response.success) {
+                        alert(response.message);
+                        window.location.href = "/Job/Index"; // Redirect to the job list
+                    } else {
+                        if (response.errors) {
+                            console.log(response.errors);
+                            alert(response.errors.join("\n"));
+                        } else {
+                            alert(response.message);
+                        }
+                    }
+                },
+                error: function (error) {
+                    console.log(error);
+                    alert("Error updating job. Please try again.");
+                }
+            });
+        });
+    });
+
+
+</script>
+
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

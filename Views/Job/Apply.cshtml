@@ -1,0 +1,46 @@
+﻿@model findmejob.Models.Job
+
+@{
+    ViewData["Title"] = "Apply to Job";
+}
+
+<div class="container mt-4">
+    <h2>Apply to Job: @Model.Title</h2>
+
+    @if (ViewBag.HasApplied)
+    {
+        <div class="alert alert-warning">
+            <i class="fas fa-exclamation-circle"></i> You've already applied to this position.
+        </div>
+        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back to Job Details
+        </a>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            <h5 class="alert-heading">
+                <i class="fas fa-building"></i>
+                @(Model.Employer?.FullName ?? "Unknown Company")
+            </h5>
+            <p class="mb-0">@Model.Employer?.CompanyDescription</p>
+            <hr>
+            <p class="mb-0">You're applying for: <strong>@Model.Title</strong></p>
+            <p class="mb-0">Location: @Model.Location</p>
+        </div>
+
+        <form asp-action="Apply" method="post">
+            <input type="hidden" name="id" value="@Model.Id" />
+            @Html.AntiForgeryToken()
+
+            <div class="form-group">
+                <button type="submit" class="btn btn-success btn-lg">
+                    <i class="fas fa-paper-plane"></i> Submit Application
+                </button>
+                <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary btn-lg">
+                    <i class="fas fa-times"></i> Cancel
+                </a>
+            </div>
+        </form>
+    }
+</div>

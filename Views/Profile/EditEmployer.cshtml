@@ -1,0 +1,74 @@
+﻿@model findmejob.Models.EditEmployerProfileViewModel
+
+@{
+    ViewData["Title"] = "Edit Company Profile";
+}
+
+<div class="container mt-4">
+    <h2>Edit Company Profile</h2>
+
+    <form method="post" enctype="multipart/form-data">
+        <!-- Add enctype for file upload -->
+        <!-- Company Logo/Profile Photo Section -->
+        <div class="form-group mb-3">
+            <label>Company Logo/Profile Photo</label>
+            @if (Model.HasProfilePhoto)
+            {
+                <div class="mb-2">
+                    <img src="@Url.Action("ProfilePhoto", "Profile")"
+                         class="img-thumbnail"
+                         style="max-width: 150px;"
+                         alt="Current logo" />
+                </div>
+            }
+            <input asp-for="ProfilePhotoUpload" class="form-control" />
+            <span asp-validation-for="ProfilePhotoUpload" class="text-danger"></span>
+            <small class="form-text text-muted">Allowed formats: .png, .jpg, .jpeg</small>
+        </div>
+
+        <!-- Company Name -->
+        <div class="form-group mb-3">
+            <label asp-for="FullName"></label>
+            <input asp-for="FullName" class="form-control" />
+            <span asp-validation-for="FullName" class="text-danger"></span>
+        </div>
+
+        <!-- Verification Status -->
+        <div class="form-group mb-3">
+            <label>Verification Status:</label>
+            @if (Model.IsVerified)
+            {
+                <span class="badge bg-success">Verified <i class="fas fa-check-circle"></i></span>
+            }
+            else
+            {
+                <span class="badge bg-warning">Pending Verification <i class="fas fa-clock"></i></span>
+            }
+        </div>
+
+        <!-- Email -->
+        <div class="form-group mb-3">
+            <label asp-for="Email"></label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <!-- Location -->
+        <div class="form-group mb-3">
+            <label asp-for="CompanyLocation"></label>
+            <input asp-for="CompanyLocation" class="form-control" />
+            <span asp-validation-for="CompanyLocation" class="text-danger"></span>
+        </div>
+
+        <!-- Description -->
+        <div class="form-group mb-3">
+            <label asp-for="CompanyDescription"></label>
+            <textarea asp-for="CompanyDescription" class="form-control"></textarea>
+            <span asp-validation-for="CompanyDescription" class="text-danger"></span>
+        </div>
+
+        <!-- Buttons -->
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+        <a asp-action="Employer" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

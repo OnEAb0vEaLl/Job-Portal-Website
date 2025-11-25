@@ -1,0 +1,393 @@
+/* Ensure full height and footer at bottom */
+html, body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Make the main content container flexible */
+.container {
+    flex: 1;
+}
+
+/* Global Variables & Reset */
+:root {
+    /* Original Colors (for text, accents, etc.) */
+    --primary: #5585b5;
+    --secondary: #53a8b6;
+    --accent: #79c2d0;
+    --light: #bbe4e9;
+    --dark: #2c3e50;
+    --danger: #e74c3c;
+    --success: #2ecc71;
+    /* Background Variables – all white elements replaced with #ffaaa5 */
+    --bg-page: #ffd3b6; /* overall page background remains distinct */
+    --bg-header: #ffaaa5; /* header (navbar & profile header) background */
+    --bg-footer: #ffaaa5; /* footer & profile details background */
+    --bg-card: #ffaaa5; /* job cards, profile cards, profile-img background */
+    /* Semantic Colors */
+    --text-primary: var(--dark);
+    --text-secondary: #4a5568;
+    --border-color: #e2e8f0;
+    /* Effects */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+    --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Base Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+/* Navbar (Header) */
+.navbar {
+    background: var(--bg-header);
+    box-shadow: var(--shadow-md);
+    padding: 0.75rem 1.5rem;
+    transition: var(--transition);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    font-size: 1.25rem;
+}
+
+.nav-link {
+    font-weight: 500;
+    transition: var(--transition);
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    cursor: pointer;
+}
+
+    .nav-link:hover,
+    .nav-link:focus {
+        background: var(--accent);
+        color: var(--bg-page);
+    }
+
+/* Job Cards */
+.job-card-container {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    padding: 1rem 0;
+}
+
+.job-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+}
+
+    .job-card:hover {
+        transform: translateY(-0.25rem);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .job-card h3 {
+        color: var(--primary);
+        margin-bottom: 1rem;
+        font-size: 1.25rem;
+        font-weight: 600;
+    }
+
+    .job-card p {
+        color: var(--text-secondary);
+        margin: 0.75rem 0;
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+
+/* Job Actions */
+.job-actions {
+    margin-top: 1.5rem;
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    font-weight: 500;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    border: none;
+}
+
+    .btn:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(85, 133, 181, 0.4);
+    }
+
+.btn-primary {
+    background: var(--secondary);
+    border: 2px solid var(--secondary);
+    color: #fff;
+}
+
+    .btn-primary:hover,
+    .btn-primary:focus {
+        background: var(--accent);
+        border-color: var(--accent);
+        transform: translateY(-1px);
+    }
+
+/* Status Badges */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.375rem 0.875rem;
+    border-radius: 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.status-approved {
+    background: #e6f4ea;
+    color: #137333;
+}
+
+.status-pending {
+    background: #fef7e0;
+    color: #b97500;
+}
+
+.status-rejected {
+    background: #fce8e6;
+    color: #c5221f;
+}
+
+/* Profile Section */
+/* Profile Card */
+.profile-card {
+    background: var(--bg-card);
+    border-radius: 1.5rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .profile-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+    }
+
+/* Profile Header */
+.profile-header {
+    background: var(--bg-header);
+    padding: 5rem 0;
+    text-align: center;
+    color: var(--bg-page);
+    border-bottom: 3px solid var(--secondary);
+}
+
+    .profile-header h2 {
+        font-size: 2rem;
+        font-weight: bold;
+        margin-top: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+/* Profile Image */
+.profile-img {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-card);
+    border: 5px solid rgba(0, 0, 0, 0.125);
+    border-radius: 50%;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .profile-img:hover {
+        transform: scale(1.05);
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+    }
+
+/* Profile Details */
+.profile-details {
+    padding: 2rem 3rem;
+    background-color: var(--bg-footer);
+}
+
+    .profile-details dt {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--primary);
+        margin-bottom: 1rem;
+    }
+
+    .profile-details dd {
+        color: var(--text-secondary);
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+/* Footer */
+.footer {
+    background: var(--bg-footer);
+    padding: 1.5rem;
+    text-align: center;
+    color: var(--dark);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .job-card-container {
+        grid-template-columns: 1fr;
+    }
+
+    .navbar {
+        padding: 0.75rem 1rem;
+    }
+
+    .profile-header {
+        padding: 3rem 0;
+    }
+
+    .profile-img {
+        width: 100px;
+        height: 100px;
+    }
+
+    .profile-details {
+        padding: 1.5rem;
+    }
+
+        .profile-details dt,
+        .profile-details dd {
+            font-size: 1rem;
+        }
+}
+
+@media (min-width: 1024px) {
+    .job-card-container {
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    }
+}
+
+/* Utility Classes */
+.shadow-sm {
+    box-shadow: var(--shadow-sm);
+}
+
+.shadow-md {
+    box-shadow: var(--shadow-md);
+}
+
+.shadow-lg {
+    box-shadow: var(--shadow-lg);
+}
+
+.rounded-sm {
+    border-radius: 0.375rem;
+}
+
+.rounded-md {
+    border-radius: 0.75rem;
+}
+
+.rounded-lg {
+    border-radius: 1rem;
+}
+
+.hover-lift:hover {
+    transform: translateY(-0.25rem);
+    transition: var(--transition);
+}
+/* Admin Edit User Page Specific Styles */
+.container.mt-4 > h2 {
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+}
+
+/* Style the card container for the edit form */
+.container.mt-4 .card.shadow {
+    background: var(--bg-card);
+    border: none;
+    border-radius: 0.75rem;
+    box-shadow: var(--shadow-md);
+}
+
+    .container.mt-4 .card.shadow .card-body {
+        padding: 1.5rem;
+    }
+
+/* Form element styles */
+.container.mt-4 .form-label {
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.container.mt-4 .form-control {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 0.375rem;
+    color: var(--text-primary);
+}
+
+    .container.mt-4 .form-control:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 0.2rem rgba(121, 194, 208, 0.25);
+    }
+
+/* Checkbox styles for the roles */
+.container.mt-4 .form-check-input:checked {
+    background-color: var(--secondary);
+    border-color: var(--secondary);
+}
+
+/* Button styles */
+.container.mt-4 .btn-primary {
+    background-color: var(--secondary);
+    border-color: var(--secondary);
+    color: #fff;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+    .container.mt-4 .btn-primary:hover,
+    .container.mt-4 .btn-primary:focus {
+        background-color: var(--accent);
+        border-color: var(--accent);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+        outline: none;
+    }
+
+/* Optionally, style the cancel button if needed */
+.container.mt-4 .btn-secondary {
+    background-color: var(--bg-footer);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+

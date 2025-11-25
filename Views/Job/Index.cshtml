@@ -1,0 +1,175 @@
+﻿@model IEnumerable<findmejob.Models.Job>
+
+@{
+    ViewData["Title"] = "Job Listings";
+}
+
+<h2>Job Listings</h2>
+
+@if (User.IsInRole("Admin") || User.IsInRole("Employer"))
+{
+    <p>
+        <a asp-action="Create" class="btn btn-success">Create New</a>
+    </p>
+}
+
+<!-- Load Bootstrap CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
+<link rel="stylesheet" href="~/findmejob.styles.css" asp-append-version="true">
+
+<!-- Job Cards Container -->
+<div id="jobCards" class="job-card-container">
+    <!-- Job cards will be added dynamically by JavaScript -->
+</div>
+
+<!-- Pagination Container -->
+<div id="pagination" class="pagination-container"></div>
+
+<!-- Current user data -->
+<script>
+    var currentUser = {
+        isAuthenticated: @Json.Serialize(User.Identity.IsAuthenticated),
+        isAdmin: @Json.Serialize(User.IsInRole("Admin")),
+        isEmployer: @Json.Serialize(User.IsInRole("Employer")),
+        isJobSeeker: @Json.Serialize(User.IsInRole("JobSeeker")),
+        username: @Json.Serialize(User.Identity.Name)
+    };
+</script>
+
+<!-- Load jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script type="text/javascript">
+    var js = jQuery.noConflict(true);
+    var jobData = [];         // Global variable to store job data
+    var currentPage = 1;
+    var itemsPerPage = 4;     // Set to 4 jobs per page; change to 8 if needed
+
+    js(document).ready(function () {
+        LoadListing();
+    });
+
+    function FunEdit(element) {
+        var id = js(element).closest('.job-card').find('input[type=hidden]').val();
+        window.location.href = "/Job/Edit/" + id;
+    }
+
+    function FunRemove(element) {
+        var id = js(element).closest('.job-card').find('input[type=hidden]').val();
+        window.location.href = "/Job/Delete/" + id;
+    }
+
+    function FunApply(element) {
+        var id = js(element).closest('.job-card').find('input[type=hidden]').val();
+        window.location.href = "/Job/Apply/" + id;
+    }
+
+    function renderJobsPage(pageNumber) {
+        currentPage = pageNumber;
+        var startIndex = (pageNumber - 1) * itemsPerPage;
+        var endIndex = startIndex + itemsPerPage;
+        var jobsToDisplay = jobData.slice(startIndex, endIndex);
+        var jobCardsContainer = js('#jobCards');
+        jobCardsContainer.empty();
+
+        js.each(jobsToDisplay, function (index, value) {
+            var actionParts = [];
+            var hiddenInput = "<input type='hidden' value='" + value.id + "' />";
+
+            // Edit/Delete buttons for Admin or Employer (job owner)
+            if (currentUser.isAuthenticated &&
+                (currentUser.isAdmin ||
+                (currentUser.isEmployer && currentUser.username === value.employerUserName))) {
+                var editbtn = "<a onclick='FunEdit(this)' class='btn btn-primary btn-sm'>Edit</a>";
+                var removebtn = "<a onclick='FunRemove(this)' class='btn btn-danger btn-sm'>Delete</a>";
+                actionParts.push(editbtn, removebtn);
+            }
+
+            // Apply button for Job Seekers
+            if (currentUser.isAuthenticated && currentUser.isJobSeeker) {
+                var applybtn = "<a onclick='FunApply(this)' class='btn btn-success btn-sm'>Apply</a>";
+                actionParts.push(applybtn);
+            }
+
+            var actions = actionParts.join(' | ') + hiddenInput;
+
+            // Format the creation date
+            var postedOn = value.createdDate ? new Date(value.createdDate).toLocaleDateString() : "N/A";
+
+            // Build the job card HTML
+            var cardHtml = "<div class='job-card'>" +
+                "<h3>" + value.title + "</h3>" +
+
+                "<p><strong>Category:</strong> " + value.category + "</p>" +
+                "<p><strong>Location:</strong> " + value.location + "</p>" +
+                "<p><strong>Salary:</strong> " + (value.salary ? '$' + value.salary : "N/A") + "</p>" +
+                "<p><strong>Experience Required:</strong> " + (value.experienceRequired ? value.experienceRequired + " years" : "N/A") + "</p>" +
+                "<p><strong>Description:</strong> " + value.description + "</p>" +
+                "<p><strong>Employer:</strong> " + value.employerUserName + "</p>" +
+                "<p><strong>Posted On:</strong> " + postedOn + "</p>" +
+                "<div class='job-actions'>" + actions + "</div>" +
+                "</div>";
+
+            jobCardsContainer.append(cardHtml);
+        });
+        renderPaginationControls();
+    }
+
+    function renderPaginationControls() {
+        var totalPages = Math.ceil(jobData.length / itemsPerPage);
+        var paginationContainer = js('#pagination');
+        paginationContainer.empty();
+
+        // Build pagination only if there's more than one page
+        if (totalPages > 0) {
+            var paginationHtml = "<nav aria-label='Job Listings Pagination'><ul class='pagination justify-content-center'>";
+
+            // Previous button
+            if (currentPage > 1) {
+                paginationHtml += "<li class='page-item'><a class='page-link' href='javascript:void(0)' onclick='renderJobsPage(" + (currentPage - 1) + ")'>Previous</a></li>";
+            } else {
+                paginationHtml += "<li class='page-item disabled'><span class='page-link'>Previous</span></li>";
+            }
+
+            // Page numbers
+            for (var i = 1; i <= totalPages; i++) {
+                if (i === currentPage) {
+                    paginationHtml += "<li class='page-item active'><span class='page-link'>" + i + "</span></li>";
+                } else {
+                    paginationHtml += "<li class='page-item'><a class='page-link' href='javascript:void(0)' onclick='renderJobsPage(" + i + ")'>" + i + "</a></li>";
+                }
+            }
+
+            // Next button
+            if (currentPage < totalPages) {
+                paginationHtml += "<li class='page-item'><a class='page-link' href='javascript:void(0)' onclick='renderJobsPage(" + (currentPage + 1) + ")'>Next</a></li>";
+            } else {
+                paginationHtml += "<li class='page-item disabled'><span class='page-link'>Next</span></li>";
+            }
+
+            paginationHtml += "</ul></nav>";
+            paginationContainer.append(paginationHtml);
+        }
+    }
+
+    function LoadListing() {
+        js.ajax({
+            type: "GET",
+            url: "/Job/GetAll",
+            dataType: "json",
+            success: function (data) {
+                if (!data || data.length === 0) {
+                    console.warn("⚠️ No jobs found!");
+                    return;
+                }
+                jobData = data; // Store job data globally
+                renderJobsPage(1);
+            },
+            error: function (xhr, status, error) {
+                console.error("❌ Error fetching jobs:", error);
+                console.error("Response:", xhr.responseText);
+            }
+        });
+    }
+</script>

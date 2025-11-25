@@ -1,0 +1,97 @@
+﻿/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
+for details on configuring this project to bundle and minify static web assets. */
+/* General Styles */
+
+/* General Styles */
+/* Custom CSS for Elevate Workforce Solutions Layout */
+
+/* Base Reset */
+/** {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}*/
+
+/* Global Body Styles */
+/*body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #ffaaa5;*/ /* Replace white with #ffaaa5 */
+    /*color: #333;
+}*/
+
+/* Navbar Overrides */
+.navbar.bg-white {
+    background-color: #ffaaa5 !important; /* Override Bootstrap white background */
+}
+
+.navbar {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid #ddd;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.navbar .nav-link {
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+    .navbar .nav-link:hover,
+    .navbar .nav-link:focus {
+        color: #000;
+    }
+
+/* Navbar Toggler */
+.navbar-toggler {
+    border-color: #ccc;
+}
+
+/*.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}*/
+
+/* Main Container & Content */
+/*.container {
+    background-color: #ffaaa5;*/ /* Match the new color scheme */
+    /*padding: 1rem;
+    margin-top: 1rem;
+}
+
+main {
+    padding: 2rem 0;
+}*/
+
+/* Footer Styles */
+/*.footer {
+    background-color: #ffaaa5;
+    color: #333;
+    padding: 1rem 0;
+    margin-top: 2rem;
+    text-align: center;
+    border-top: 1px solid #ddd;
+}
+
+    .footer a {
+        color: #333;
+        text-decoration: underline;
+    }
+
+        .footer a:hover,
+        .footer a:focus {
+            color: #000;
+            text-decoration: none;
+        }*/
+
+/* Utility Overrides */
+/*.text-muted {
+    color: #666 !important;
+}
+
+.border-bottom {
+    border-bottom: 1px solid #ddd !important;
+}*/

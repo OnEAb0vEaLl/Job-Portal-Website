@@ -1,0 +1,20 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject UserManager<ApplicationUser> UserManager
+
+@{
+    ViewData["Title"] = "Home Page";
+    var user = await UserManager.GetUserAsync(User);
+}
+
+<div class="text-center">
+    <h1 class="display-4">
+        <span class="nav-link text-dark">
+            Welcome, @user?.FullName.
+        </span>
+    </h1>
+
+    <h2>About the Company</h2>
+    <p>
+        <strong>Elevate Workforce Solutions</strong> is a reputable employment agency dedicated to offering improved job opportunities in Nepal. Committed to fairness and transparency, the company now utilizes technology to expand its reach and enhance service delivery.
+    </p>
+</div>

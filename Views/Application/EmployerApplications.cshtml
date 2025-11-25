@@ -1,0 +1,85 @@
+﻿@model IEnumerable<Job>
+
+@{
+    ViewData["Title"] = "Job Applications";
+}
+
+<div class="container mt-4">
+    <h2>Applications for Your Jobs</h2>
+
+    @foreach (var job in Model)
+    {
+        <div class="card mb-3">
+            <div class="card-header bg-primary text-white">
+                <h5>@job.Title</h5>
+                <span>Total Applications: @job.Applications.Count</span>
+            </div>
+
+            <div class="card-body">
+                @if (job.Applications.Any())
+                {
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Applicant</th>
+                                <th>Applied Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var application in job.Applications)
+                            {
+                                <tr>
+                                    <td>
+                                        <a asp-controller="Profile" asp-action="ViewApplicant"
+                                           asp-route-userId="@application.UserId"
+                                           class="text-decoration-none">
+                                            @application.User.FullName
+                                        </a>
+                                    </td>
+                                    <td>@application.AppliedDate.ToString("d")</td>
+                                    <td>
+                                        <form method="post"
+                                              asp-action="UpdateStatus"
+                                              class="d-inline">
+                                            <input type="hidden" name="applicationId"
+                                                   value="@application.Id" />
+                                            <select name="newStatus"
+                                                    class="form-select form-select-sm"
+                                                    onchange="this.form.submit()">
+                                                <option value="Pending"
+                                                        selected="@(application.Status == "Pending")">
+                                                    Pending
+                                                </option>
+                                                <option value="Approved"
+                                                        selected="@(application.Status == "Approved")">
+                                                    Approved
+                                                </option>
+                                                <option value="Rejected"
+                                                        selected="@(application.Status == "Rejected")">
+                                                    Rejected
+                                                </option>
+                                            </select>
+                                        </form>
+                                    </td>
+                                    <td>
+                                        <a asp-controller="Profile" asp-action="ViewApplicant"
+                                           asp-route-userId="@application.UserId"
+                                           class="btn btn-sm btn-info">
+                                            View Profile
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <div class="alert alert-info">No applications for this job yet</div>
+                }
+            </div>
+        </div>
+    }
+</div>

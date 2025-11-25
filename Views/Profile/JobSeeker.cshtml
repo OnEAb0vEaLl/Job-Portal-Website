@@ -1,0 +1,126 @@
+﻿@model findmejob.Models.JobSeekerProfileViewModel
+
+@{
+    ViewData["Title"] = "Job Seeker Profile";
+}
+
+<div class="container mt-4">
+    <h2>Welcome, @Model.User.FullName!</h2>
+
+    <!-- User Information Card -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h4>Your Information</h4>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Profile Photo:</dt>
+                <dd class="col-sm-9">
+                    @if (Model.User.ProfilePhotoFile != null)
+                    {
+                        <img src="@Url.Action("ProfilePhoto", "Profile")"
+                             class="img-thumbnail"
+                             style="max-width: 150px;"
+                             alt="Profile photo" />
+                    }
+                    else
+                    {
+                        <span class="text-muted">No profile photo uploaded</span>
+                    }
+                </dd>
+
+                <dt class="col-sm-3">Email:</dt>
+                <dd class="col-sm-9">@Model.User.Email</dd>
+
+                <dt class="col-sm-3">Qualifications:</dt>
+                <dd class="col-sm-9">@Model.User.Qualifications</dd>
+
+                <dt class="col-sm-3">Verification:</dt>
+                <dd class="col-sm-9">
+                    @if (Model.User.IsVerified)
+                    {
+                        <span class="badge bg-success">
+                            Verified <i class="fas fa-check-circle"></i>
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning">
+                            Pending Verification <i class="fas fa-clock"></i>
+                        </span>
+                    }
+                </dd>
+
+                <dt class="col-sm-3">Experience:</dt>
+                <dd class="col-sm-9">@Model.User.Experience</dd>
+
+                <dt class="col-sm-3">Resume:</dt>
+                <dd class="col-sm-9">
+                    @if (Model.User.ResumeFile != null)
+                    {
+                        <a asp-action="DownloadResume" class="btn btn-primary">Download Resume</a>
+                    }
+                    else
+                    {
+                        <span class="text-muted">No resume uploaded</span>
+                    }
+                </dd>
+            </dl>
+        </div>
+        <div class="card-footer">
+            <a asp-action="EditJobSeeker" class="btn btn-primary">
+                <i class="fas fa-edit"></i> Edit Profile
+            </a>
+        </div>
+    </div>
+
+    <!-- Applications Card -->
+    <div class="card">
+        <div class="card-header">
+            <h4>Your Applications</h4>
+        </div>
+        <div class="card-body">
+            @if (Model.Applications.Any())
+            {
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Job Title</th>
+                            <th>Company</th>
+                            <th>Applied Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var application in Model.Applications)
+                        {
+                            <tr>
+                                <td>
+                                    <a asp-controller="Job" asp-action="Details" asp-route-id="@application.JobId">
+                                        @application.Job.Title
+                                    </a>
+                                </td>
+                                <td>@application.Job.Employer.UserName</td>
+                                <td>@application.AppliedDate.ToString("d")</td>
+                                <td>
+                                    <span class="badge bg-info">@application.Status</span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <div class="alert alert-info">
+                    You haven't applied to any jobs yet.
+                </div>
+            }
+        </div>
+        <div class="card-footer">
+            <a asp-controller="Application" asp-action="Index" class="btn btn-secondary">
+                View All Applications
+            </a>
+        </div>
+    </div>
+</div>

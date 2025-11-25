@@ -1,0 +1,82 @@
+﻿@model findmejob.Models.ViewApplicantViewModel
+
+@{
+    ViewData["Title"] = "Applicant Profile";
+}
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header">
+            <h3>@Model.User.FullName's Profile</h3>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4">
+                    @if (Model.User.ProfilePhotoFile != null)
+                    {
+                        <img src="@Url.Action("ProfilePhoto", "Profile")"
+                             class="img-fluid rounded-circle mb-3"
+                             alt="Profile Photo" />
+                    }
+                </div>
+                <div class="col-md-8">
+                    <dl class="row">
+                        <dt class="col-sm-4">Email:</dt>
+                        <dd class="col-sm-8">@Model.User.Email</dd>
+
+                        <dt class="col-sm-4">Qualifications:</dt>
+                        <dd class="col-sm-8">@Model.User.Qualifications</dd>
+
+                        <dt class="col-sm-4">Experience:</dt>
+                        <dd class="col-sm-8">@Model.User.Experience</dd>
+
+                        <dt class="col-sm-4">Resume:</dt>
+                        <dd class="col-sm-8">
+                            @if (Model.User.ResumeFile != null)
+                            {
+                                <a asp-action="DownloadResume"
+                                   class="btn btn-primary">
+                                    Download Resume
+                                </a>
+                            }
+                            else
+                            {
+                                <span class="text-muted">No resume available</span>
+                            }
+                        </dd>
+                    </dl>
+                </div>
+                <a asp-action="EmployerApplications" class="btn btn-outline-secondary btn-lg">
+                    <i class="fas fa-times"></i> Back > ></a>
+            </div>
+
+            @* <h4 class="mt-4">Application History</h4> *@
+            @* <table class="table table-striped"> *@
+            @*     <thead> *@
+            @*         <tr> *@
+            @*             <th>Job Title</th> *@
+            @*             <th>Company</th> *@
+            @*             <th>Applied Date</th> *@
+            @*             <th>Status</th> *@
+            @*         </tr> *@
+            @*     </thead> *@
+            @*     <tbody> *@
+            @*         @foreach (var application in Model.Applications) *@
+            @*         { *@
+            @*             var jobTitle = application.Job?.Title ?? "Unknown Job"; *@
+            @*             var company = application.Job?.Employer?.UserName ?? "Unknown Company"; *@
+            @*             var appliedDate = application.AppliedDate.ToString("MM/dd/yyyy"); *@
+            @*             var status = application.Status ?? "Unknown Status"; *@
+            @*             <tr> *@
+            @*                 <td>@jobTitle</td> *@
+            @*                 <td>@company</td> *@
+            @*                 <td>@appliedDate</td> *@
+            @*                 <td>@status</td> *@
+            @*             </tr> *@
+            @*         } *@
+
+            @*     </tbody> *@
+            @* </table> *@
+        </div>
+    </div>
+</div>

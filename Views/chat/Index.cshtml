@@ -1,0 +1,145 @@
+﻿@model RoleViewModel
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <h2>Chat</h2>
+            <div class="card">
+                <div class="card-header">
+                    <div class="row">
+                        <div class="col-3">Your Role:</div>
+                        <div class="col-9 text-primary">@Model.UserRoles?.FirstOrDefault()</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-3">Recipient:</div>
+                        <div class="col-9">
+                            <input type="text" id="receiverEmail" class="form-control"
+                                   placeholder="Enter email for direct message (leave blank for all)" />
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-3">Message:</div>
+                        <div class="col-9">
+                            <textarea id="chatMessage" class="form-control" rows="3" placeholder="Type your message here..."></textarea>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-6">
+                            <button id="sendMessage" class="btn btn-primary w-100">
+                                <i class="fas fa-paper-plane"></i> Send Message
+                            </button>
+                        </div>
+                        <div class="col-6">
+                            <button id="sendMessageToGroup" class="btn btn-info w-100">
+                                <i class="fas fa-users"></i> Send to Role Group
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Message History</h5>
+                </div>
+                <div class="card-body">
+                    <ul id="messagesList" class="list-group"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        #messagesList {
+            max-height: 400px;
+            overflow-y: auto;
+            padding-left: 0; /* Remove default padding */
+        }
+
+        .list-group-item {
+            border: none;
+            border-bottom: 1px solid #ffd3b6;
+            padding: 10px 15px; /* Add padding for better spacing */
+        }
+
+        .list-group-item strong {
+            color: #007bff; /* Highlight sender's name */
+        }
+
+        .list-group-item small {
+            color: #6c757d; /* Muted color for timestamps */
+        }
+    </style>
+}
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
+    <script>
+        const connection = new signalR.HubConnectionBuilder()
+            .withUrl("/hubs/basicchat")
+            .configureLogging(signalR.LogLevel.Information)
+            .build();
+
+        // Start SignalR connection
+        connection.start()
+            .then(() => {
+                console.log("Connected to chat hub");
+                connection.invoke("JoinGroup"); // Join the default group
+            })
+            .catch(err => {
+                console.error("Connection failed:", err.toString());
+                alert("Failed to connect to chat server.");
+            });
+
+        // Handle received messages
+        connection.on("MessageReceived", (user, message) => {
+            const li = document.createElement("li");
+            li.className = "list-group-item";
+            li.innerHTML = `
+                <strong>${escapeHtml(user)}:</strong>
+                <p class="mb-0">${escapeHtml(message)}</p>
+                <small class="text-muted">${new Date().toLocaleTimeString()}</small>
+            `;
+            document.getElementById("messagesList").prepend(li); // Add new messages at the top
+        });
+
+        // Escape HTML to prevent XSS
+        function escapeHtml(unsafe) {
+            return unsafe.replace(/&/g, "&amp;")
+                         .replace(/</g, "&lt;")
+                         .replace(/>/g, "&gt;")
+                         .replace(/"/g, "&quot;")
+                         .replace(/'/g, "&#039;");
+        }
+
+        // Send message to a specific recipient or all users
+          document.getElementById("sendMessage").addEventListener("click", async () => {
+            const message = $("#chatMessage").val().trim();
+            const receiver = $("#receiverEmail").val().trim();
+
+            if (!message) {
+                alert("Please enter a message.");
+                return;
+            }
+
+            try {
+                const url = receiver ?
+                    `/SendMessageToReceiver?sender='@User.Identity?.Name'&receiver=${encodeURIComponent(receiver)}&message=${encodeURIComponent(message)}` :
+                    `/SendMessageToAll?user='@User.Identity?.Name'&message=${encodeURIComponent(message)}`;
+
+                const response = await fetch(url);
+                if (!response.ok) throw new Error("Failed to send message.");
+
+                $("#chatMessage").val("");
+            } catch (err) {
+                console.error("Error:", err);
+                alert("Failed to send message.");
+            }
+        });
+    </script>
+}
